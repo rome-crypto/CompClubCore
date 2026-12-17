@@ -1,5 +1,60 @@
 # CompClubCore
 
+[Русская версия](#ru) · [SQL schema](sql/r1/01_schema.sql) · [ER diagram](docs/r1/ER-R1.drawio)
+
+A PostgreSQL database for a gaming café. The first release tracks which PCs are in use, how long each visit lasts and which employee took payment.
+
+## How the database prevents double allocation
+
+Two employees can both see PC 12 as available. If they start sessions at the same time, only one can succeed. PostgreSQL enforces this rule with a partial unique index.
+
+```sql
+CREATE UNIQUE INDEX one_open_session_per_computer
+    ON sessions (computer_id)
+    WHERE ended_at IS NULL;
+```
+
+Closing a session removes it from the index. The PC becomes available again and the session stays in the visit history.
+
+| Rule | Enforcement |
+| --- | --- |
+| An open session can have no payment yet | Payments reference sessions |
+| Each session can be paid at most once | Unique, non-null `payments.session_id` |
+| Payment amounts must be positive | Check constraint that also rejects `NaN` |
+| A session must end after it starts | Check constraint on `ended_at` |
+
+## Run release 1
+
+With PostgreSQL running, create an empty database and apply the schema once from the repository root.
+
+```bash
+createdb compclub
+psql -d compclub -v ON_ERROR_STOP=1 -f sql/r1/01_schema.sql
+```
+
+The script creates six empty tables in one transaction. After adding sample data, run this query to list available PCs by room.
+
+```sql
+SELECT h.name AS room, c.number AS pc
+FROM computers AS c
+JOIN halls AS h ON h.hall_id = c.hall_id
+WHERE NOT EXISTS (
+    SELECT 1 FROM sessions AS s
+    WHERE s.computer_id = c.computer_id AND s.ended_at IS NULL
+)
+ORDER BY h.name, c.number;
+```
+
+## Release scope
+
+**R1** records payments entered by staff. **R2** will capture the hourly rate at check-in so later price changes cannot alter past bills. **R3** will extend availability checks to reservations and maintenance. Bank transactions and hardware control are outside the scope of this database.
+
+---
+
+<a id="ru"></a>
+
+## CompClubCore
+
 ## Описание продукта
 
 CompClubCore — проект базы данных на PostgreSQL для управления работой одного компьютерного клуба. База объединяет сведения о клиентах, игровых залах, компьютерах, сеансах и платежах. По этим данным можно определить, какие места свободны, сколько времени клиент провёл за компьютером и кто из сотрудников принял оплату.
