@@ -49,7 +49,13 @@ psql -U postgres -d compclub -v ON_ERROR_STOP=1 -f tests/seed.sql -f tests/examp
 | R2 | [02_tariffs.sql](sql/r2/02_tariffs.sql) | Тарифы по залам, фиксация ставки и расчёт стоимости |
 | R3 | [03_schedule.sql](sql/r3/03_schedule.sql) | Бронь, ремонт, общее расписание и выдача места по брони |
 
-Диаграммы для diagrams.net — [исходная R1](docs/r1/ER-R1.drawio) и [итоговая R3](docs/ER-R3.drawio). В итоговой схеме указано, когда появились таблицы и новые поля.
+### ER-диаграммы по релизам
+
+| Версия | Просмотр | Редактирование в diagrams.net |
+|---|---|---|
+| R1 · Сеансы и платежи | [SVG](docs/r1/ER-R1.svg) | [ER-R1.drawio](docs/r1/ER-R1.drawio) |
+| R2 · Тарифы и расчёт стоимости | [SVG](docs/r2/ER-R2.svg) | [ER-R2.drawio](docs/r2/ER-R2.drawio) |
+| R3 · Бронирование и ремонт | [SVG](er.svg) | [ER-R3.drawio](docs/ER-R3.drawio) |
 
 ## R1 · Сеансы и платежи
 

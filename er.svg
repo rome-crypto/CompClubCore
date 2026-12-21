@@ -1,1 +1,276 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="1160" viewBox="0 0 1430 1160"><rect width="100%" height="100%" fill="white"/><text x="40" y="49.2" font-family="Arial,sans-serif" font-weight="700" font-size="32">CompClubCore   /   Структура базы данных</text><text x="40" y="86.65" font-family="Arial,sans-serif" font-weight="400" font-size="19">PK — первичный ключ      FK — внешний ключ      U — уникальность      ? — допускается NULL      R1–R3 — релиз появления</text><rect x="40" y="125" width="346" height="106" fill="white" stroke="black" stroke-width="2"/><text x="52" y="154.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">halls   /   R1</text><text x="52" y="186.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   hall_id</text><text x="52" y="215.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">U     name</text><rect x="542" y="125" width="346" height="135" fill="white" stroke="black" stroke-width="2"/><text x="554" y="154.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">computers   /   R1</text><text x="554" y="186.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   computer_id</text><text x="554" y="215.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   hall_id</text><text x="554" y="244.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">U     number</text><rect x="1044" y="125" width="346" height="193" fill="white" stroke="black" stroke-width="2"/><text x="1056" y="154.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">maintenance   /   R3</text><text x="1056" y="186.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   maintenance_id</text><text x="1056" y="215.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   computer_id</text><text x="1056" y="244.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       reason</text><text x="1056" y="273.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       starts_at</text><text x="1056" y="302.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       ends_at</text><rect x="40" y="415" width="346" height="193" fill="white" stroke="black" stroke-width="2"/><text x="52" y="444.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">tariffs   /   R2</text><text x="52" y="476.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   tariff_id</text><text x="52" y="505.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   hall_id</text><text x="52" y="534.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       name</text><text x="52" y="563.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       hourly_rate</text><text x="52" y="592.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">U     (hall_id, name)</text><rect x="542" y="415" width="346" height="309" fill="white" stroke="black" stroke-width="2"/><text x="554" y="444.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">sessions   /   R1</text><text x="554" y="476.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   session_id</text><text x="554" y="505.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   client_id</text><text x="554" y="534.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   computer_id</text><text x="554" y="563.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       started_at</text><text x="554" y="592.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       ended_at ?</text><text x="554" y="621.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   tariff_id ?                 R2</text><text x="554" y="650.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       rate_at_start ?         R2</text><text x="554" y="679.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       cost ?                       R2</text><text x="554" y="708.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       planned_end ?          R3</text><rect x="1044" y="415" width="346" height="193" fill="white" stroke="black" stroke-width="2"/><text x="1056" y="444.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">bookings   /   R3</text><text x="1056" y="476.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   booking_id</text><text x="1056" y="505.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   computer_id</text><text x="1056" y="534.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK   client_id</text><text x="1056" y="563.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       starts_at</text><text x="1056" y="592.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       ends_at</text><rect x="40" y="830" width="346" height="106" fill="white" stroke="black" stroke-width="2"/><text x="52" y="859.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">employees   /   R1</text><text x="52" y="891.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   employee_id</text><text x="52" y="920.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       full_name</text><rect x="542" y="830" width="346" height="222" fill="white" stroke="black" stroke-width="2"/><text x="554" y="859.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">payments   /   R1</text><text x="554" y="891.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK      payment_id</text><text x="554" y="920.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK U   session_id</text><text x="554" y="949.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">FK      employee_id</text><text x="554" y="978.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">          amount</text><text x="554" y="1007.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">          method</text><text x="554" y="1036.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">          paid_at</text><rect x="1044" y="830" width="346" height="135" fill="white" stroke="black" stroke-width="2"/><text x="1056" y="859.55" font-family="Arial,sans-serif" font-weight="700" font-size="23">clients   /   R1</text><text x="1056" y="891.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">PK   client_id</text><text x="1056" y="920.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">       name</text><text x="1056" y="949.8" font-family="Arial,sans-serif" font-weight="400" font-size="18">U     phone</text><polyline points="386,180 542,180" stroke="black" fill="none" stroke-width="2"/><text x="422" y="168.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">1 → 0..*</text><polyline points="888,180 1044,180" stroke="black" fill="none" stroke-width="2"/><text x="924" y="168.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">1 → 0..*</text><polyline points="213,231 213,415" stroke="black" fill="none" stroke-width="2"/><text x="226" y="317.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">1 → 0..*</text><polyline points="715,260 715,415" stroke="black" fill="none" stroke-width="2"/><text x="726" y="335.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">1 → 0..*</text><polyline points="888,231 966,231 966,477 1044,477" stroke="black" fill="none" stroke-width="2"/><text x="974" y="389.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">1 → 0..*</text><polyline points="386,528 542,528" stroke="black" fill="none" stroke-width="2"/><text x="414" y="514.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">0..1 → 0..*</text><polyline points="1217,830 1217,608" stroke="black" fill="none" stroke-width="2"/><text x="1231" y="705.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">0..* ← 1</text><polyline points="1044,875 966,875 966,670 888,670" stroke="black" fill="none" stroke-width="2"/><text x="977" y="779.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">0..* ← 1</text><polyline points="715,724 715,830" stroke="black" fill="none" stroke-width="2"/><text x="726" y="778.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">1 → 0..1</text><polyline points="386,884 542,884" stroke="black" fill="none" stroke-width="2"/><text x="425" y="870.1" font-family="Arial,sans-serif" font-weight="700" font-size="16">1 → 0..*</text><text x="40" y="1112.3" font-family="Arial,sans-serif" font-weight="400" font-size="18">R1 допускает один открытый сеанс на ПК. В R2 новые сеансы требуют тариф. В R3 представление schedule объединяет три вида занятости.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="690" viewBox="0 0 1760 690">
+  <rect width="1760" height="690" fill="white"/>
+  <rect x="480" y="40" width="360" height="142" stroke="black" fill="white"/>
+  <text x="660" y="65.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">clients   /   Клиенты</text>
+  <path d="M548 80v102" stroke="black"/>
+  <path d="M698 80v102" stroke="black"/>
+  <path d="M480 80h360" stroke="black"/>
+  <text x="514" y="101.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="556" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">client_id</text>
+  <text x="706" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M480 114h360" stroke="black"/>
+  <text x="514" y="135.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="556" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">name</text>
+  <text x="706" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">text</text>
+  <path d="M480 148h360" stroke="black"/>
+  <text x="514" y="169.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">UQ</text>
+  <text x="556" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">phone</text>
+  <text x="706" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">text</text>
+  <rect x="480" y="265" width="360" height="142" stroke="black" fill="white"/>
+  <text x="660" y="290.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">computers   /   Компьютеры</text>
+  <path d="M548 305v102" stroke="black"/>
+  <path d="M698 305v102" stroke="black"/>
+  <path d="M480 305h360" stroke="black"/>
+  <text x="514" y="326.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="556" y="326.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">computer_id</text>
+  <text x="706" y="326.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M480 339h360" stroke="black"/>
+  <text x="514" y="360.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="556" y="360.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">hall_id</text>
+  <text x="706" y="360.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M480 373h360" stroke="black"/>
+  <text x="514" y="394.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">UQ</text>
+  <text x="556" y="394.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">number</text>
+  <text x="706" y="394.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">integer</text>
+  <rect x="480" y="542" width="360" height="108" stroke="black" fill="white"/>
+  <text x="660" y="567.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">halls   /   Залы</text>
+  <path d="M548 582v68" stroke="black"/>
+  <path d="M698 582v68" stroke="black"/>
+  <path d="M480 582h360" stroke="black"/>
+  <text x="514" y="603.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="556" y="603.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">hall_id</text>
+  <text x="706" y="603.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M480 616h360" stroke="black"/>
+  <text x="514" y="637.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">UQ</text>
+  <text x="556" y="637.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">name</text>
+  <text x="706" y="637.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">text</text>
+  <rect x="920" y="40" width="360" height="346" stroke="black" fill="white"/>
+  <text x="1100" y="65.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">sessions   /   Сеансы</text>
+  <path d="M988 80v306" stroke="black"/>
+  <path d="M1138 80v306" stroke="black"/>
+  <path d="M920 80h360" stroke="black"/>
+  <text x="954" y="101.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="996" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">session_id</text>
+  <text x="1146" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M920 114h360" stroke="black"/>
+  <text x="954" y="135.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="996" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">client_id</text>
+  <text x="1146" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M920 148h360" stroke="black"/>
+  <text x="954" y="169.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="996" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">computer_id</text>
+  <text x="1146" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M920 182h360" stroke="black"/>
+  <text x="954" y="203.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="996" y="203.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">started_at</text>
+  <text x="1146" y="203.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz</text>
+  <path d="M920 216h360" stroke="black"/>
+  <text x="954" y="237.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="996" y="237.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">ended_at</text>
+  <text x="1146" y="237.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz?</text>
+  <path d="M920 250h360" stroke="black"/>
+  <text x="954" y="271.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="996" y="271.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">tariff_id</text>
+  <text x="1146" y="271.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint?</text>
+  <path d="M920 284h360" stroke="black"/>
+  <text x="954" y="305.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="996" y="305.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">rate_at_start</text>
+  <text x="1146" y="305.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">numeric(10,2)?</text>
+  <path d="M920 318h360" stroke="black"/>
+  <text x="954" y="339.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="996" y="339.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">cost</text>
+  <text x="1146" y="339.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">numeric(12,2)?</text>
+  <path d="M920 352h360" stroke="black"/>
+  <text x="954" y="373.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="996" y="373.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">planned_end</text>
+  <text x="1146" y="373.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz?</text>
+  <rect x="1360" y="40" width="360" height="244" stroke="black" fill="white"/>
+  <text x="1540" y="65.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">payments   /   Платежи</text>
+  <path d="M1428 80v204" stroke="black"/>
+  <path d="M1578 80v204" stroke="black"/>
+  <path d="M1360 80h360" stroke="black"/>
+  <text x="1394" y="101.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="1436" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">payment_id</text>
+  <text x="1586" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M1360 114h360" stroke="black"/>
+  <text x="1394" y="135.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK,UQ</text>
+  <text x="1436" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">session_id</text>
+  <text x="1586" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M1360 148h360" stroke="black"/>
+  <text x="1394" y="169.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="1436" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">employee_id</text>
+  <text x="1586" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M1360 182h360" stroke="black"/>
+  <text x="1394" y="203.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="1436" y="203.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">amount</text>
+  <text x="1586" y="203.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">numeric(10,2)</text>
+  <path d="M1360 216h360" stroke="black"/>
+  <text x="1394" y="237.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="1436" y="237.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">method</text>
+  <text x="1586" y="237.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">text</text>
+  <path d="M1360 250h360" stroke="black"/>
+  <text x="1394" y="271.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="1436" y="271.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">paid_at</text>
+  <text x="1586" y="271.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz</text>
+  <rect x="1360" y="542" width="360" height="108" stroke="black" fill="white"/>
+  <text x="1540" y="567.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">employees   /   Сотрудники</text>
+  <path d="M1428 582v68" stroke="black"/>
+  <path d="M1578 582v68" stroke="black"/>
+  <path d="M1360 582h360" stroke="black"/>
+  <text x="1394" y="603.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="1436" y="603.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">employee_id</text>
+  <text x="1586" y="603.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M1360 616h360" stroke="black"/>
+  <text x="1394" y="637.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="1436" y="637.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">full_name</text>
+  <text x="1586" y="637.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">text</text>
+  <rect x="920" y="474" width="360" height="176" stroke="black" fill="white"/>
+  <text x="1100" y="499.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">tariffs   /   Тарифы</text>
+  <path d="M988 514v136" stroke="black"/>
+  <path d="M1138 514v136" stroke="black"/>
+  <path d="M920 514h360" stroke="black"/>
+  <text x="954" y="535.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="996" y="535.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">tariff_id</text>
+  <text x="1146" y="535.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M920 548h360" stroke="black"/>
+  <text x="954" y="569.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK,UQ₁</text>
+  <text x="996" y="569.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">hall_id</text>
+  <text x="1146" y="569.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M920 582h360" stroke="black"/>
+  <text x="954" y="603.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">UQ₁</text>
+  <text x="996" y="603.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">name</text>
+  <text x="1146" y="603.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">text</text>
+  <path d="M920 616h360" stroke="black"/>
+  <text x="954" y="637.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="996" y="637.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">hourly_rate</text>
+  <text x="1146" y="637.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">numeric(10,2)</text>
+  <rect x="40" y="40" width="360" height="210" stroke="black" fill="white"/>
+  <text x="220" y="65.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">bookings   /   Бронирования</text>
+  <path d="M108 80v170" stroke="black"/>
+  <path d="M258 80v170" stroke="black"/>
+  <path d="M40 80h360" stroke="black"/>
+  <text x="74" y="101.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="116" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">booking_id</text>
+  <text x="266" y="101.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M40 114h360" stroke="black"/>
+  <text x="74" y="135.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="116" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">computer_id</text>
+  <text x="266" y="135.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M40 148h360" stroke="black"/>
+  <text x="74" y="169.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="116" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">client_id</text>
+  <text x="266" y="169.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M40 182h360" stroke="black"/>
+  <text x="74" y="203.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="116" y="203.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">starts_at</text>
+  <text x="266" y="203.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz</text>
+  <path d="M40 216h360" stroke="black"/>
+  <text x="74" y="237.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="116" y="237.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">ends_at</text>
+  <text x="266" y="237.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz</text>
+  <rect x="40" y="350" width="360" height="210" stroke="black" fill="white"/>
+  <text x="220" y="375.6" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" text-anchor="middle">maintenance   /   Обслуживание</text>
+  <path d="M108 390v170" stroke="black"/>
+  <path d="M258 390v170" stroke="black"/>
+  <path d="M40 390h360" stroke="black"/>
+  <text x="74" y="411.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">PK</text>
+  <text x="116" y="411.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">maintenance_id</text>
+  <text x="266" y="411.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M40 424h360" stroke="black"/>
+  <text x="74" y="445.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">FK</text>
+  <text x="116" y="445.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">computer_id</text>
+  <text x="266" y="445.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">bigint</text>
+  <path d="M40 458h360" stroke="black"/>
+  <text x="74" y="479.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="116" y="479.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">reason</text>
+  <text x="266" y="479.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">text</text>
+  <path d="M40 492h360" stroke="black"/>
+  <text x="74" y="513.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="116" y="513.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">starts_at</text>
+  <text x="266" y="513.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz</text>
+  <path d="M40 526h360" stroke="black"/>
+  <text x="74" y="547.2" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="middle">–</text>
+  <text x="116" y="547.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">ends_at</text>
+  <text x="266" y="547.9" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start">timestamptz</text>
+  <polyline points="840,131 920,131" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(840 131) rotate(0.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(920 131) rotate(180.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="840,314 880,314 880,165 920,165" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(840 314) rotate(0.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(920 165) rotate(180.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="660,542 660,407" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(660 542) rotate(-90.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(660 407) rotate(90.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="1280,131 1360,131" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(1280 131) rotate(0.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(1360 131) rotate(180.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M8 -7V7" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="1540,542 1540,284" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(1540 542) rotate(-90.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(1540 284) rotate(90.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="840,565 920,565" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(840 565) rotate(0.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(920 565) rotate(180.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="1100,474 1100,386" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(1100 474) rotate(-90.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M8 -7V7" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <g transform="translate(1100 386) rotate(90.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="480,165 400,165" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(480 165) rotate(180.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(400 165) rotate(0.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="480,310 440,310 440,220 400,220" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(480 310) rotate(180.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(400 220) rotate(0.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+  <polyline points="480,377 440,377 440,441 400,441" stroke="black" stroke-width="1.6" fill="none"/>
+  <g transform="translate(480 377) rotate(180.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M7 -7V7 M13 -7V7" fill="none"/>
+  </g>
+  <g transform="translate(400 441) rotate(0.0)" stroke="black" stroke-width="1.6" fill="white">
+    <path d="M0 -8L14 0L0 8" fill="none"/>
+    <circle cx="21" cy="0" r="5"/>
+  </g>
+</svg>
